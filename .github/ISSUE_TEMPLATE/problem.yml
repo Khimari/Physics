@@ -1,0 +1,60 @@
+name: Report a problem
+description: A game crashes, runs badly or shows no effects
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A problem cannot be traced without these details. CPU, GPU, driver version and RAM are all shown on the **Performance** tab of the Windows Task Manager.
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: The name of the game
+      placeholder: Mafia II
+    validations:
+      required: true
+  - type: input
+    id: cpu
+    attributes:
+      label: CPU
+      description: The exact model of the processor
+      placeholder: AMD Ryzen 7 7800X3D
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      description: The exact model of the graphics card
+      placeholder: AMD Radeon RX 7800 XT
+    validations:
+      required: true
+  - type: input
+    id: driver
+    attributes:
+      label: GPU driver version
+      description: The version of the graphics driver
+    validations:
+      required: true
+  - type: input
+    id: ram
+    attributes:
+      label: RAM
+      description: How many GB
+      placeholder: 32 GB
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What goes wrong, and where in the game
+    validations:
+      required: true
+  - type: textarea
+    id: crashlog
+    attributes:
+      label: Crash log
+      description: Drag the file `crash.log` from the game folder into this field. This is required, because the problem cannot be traced without it. The file is created only after an error; if it does not exist, write that here.
+    validations:
+      required: true
