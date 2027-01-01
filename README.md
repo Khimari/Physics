@@ -1,6 +1,6 @@
 # Physics
 
-Hardware-accelerated **NVIDIA PhysX 2.x** effects (debris, smoke, fluids, cloth) on AMD and Intel graphics cards. NVIDIA graphics cards are not supported: see [Requirements](#requirements).
+Hardware-accelerated **NVIDIA PhysX 2.x** effects (debris, smoke, fluids, cloth) on AMD and Intel graphics cards. NVIDIA graphics cards are not supported: see [Supported graphics cards](#supported-graphics-cards).
 
 One file, identical for every game. Nothing is replaced: no game, NVIDIA or Windows file is changed. No installer, no launcher, no network access.
 
@@ -92,10 +92,7 @@ PhysX 2.x effects are NVIDIA CUDA programs, which other graphics cards cannot ex
 - Other PhysX 2.x games are expected to work.
 - PhysX 3 and later versions are not supported.
 
-## Requirements
-
-- Windows 11, 64-bit
-- A supported graphics card with a current driver:
+## Supported graphics cards
 
 | Graphics card | Support |
 |---|---|
@@ -104,6 +101,10 @@ PhysX 2.x effects are NVIDIA CUDA programs, which other graphics cards cannot ex
 | Older AMD Radeon (RX 500, Vega), Intel Arc A-series and Iris Xe | Not supported: they lack functions the effects need |
 | NVIDIA | Not supported, also in a PC with a second graphics card: Physics shows a message and does not start. NVIDIA's own driver provides PhysX on these cards |
 
+## Requirements
+
+- Windows 11, 64-bit
+- A [supported graphics card](#supported-graphics-cards) with a current driver
 - Legally obtained copies of the game and NVIDIA PhysX System Software
 
 ## Known limitations
