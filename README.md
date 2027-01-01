@@ -1,6 +1,6 @@
 # Physics
 
-Hardware-accelerated **NVIDIA PhysX 2.x** effects (debris, smoke, fluids, cloth) on AMD Radeon and other Vulkan graphics cards.
+Hardware-accelerated **NVIDIA PhysX 2.x** effects (debris, smoke, fluids, cloth) on AMD and Intel graphics cards. NVIDIA graphics cards are not supported: see [Requirements](#requirements).
 
 One file, identical for every game. Nothing is replaced: no game, NVIDIA or Windows file is changed. No installer, no launcher, no network access.
 
@@ -37,8 +37,8 @@ VirusTotal reports of the current files (1 January 2027; results may change):
 
 | File | SHA-256 | Flagged by | Report |
 |---|---|---|---|
-| `winmm.dll` in `32-bit.zip` | `6F8BBCB713D6A6D0BD413F249D56086C6EC37F54382E87AFBA4FC02A4B929D2E` | none | [VirusTotal](https://www.virustotal.com/gui/file/6f8bbcb713d6a6d0bd413f249d56086c6ec37f54382e87afba4fc02a4b929d2e) |
-| `winmm.dll` in `64-bit.zip` | `7FA78A99FEFC71C507CAF46ECF733D80865A5BB4B73E70E4C5DE3BAFD1F3AC7A` | Microsoft, DeepInstinct | [VirusTotal](https://www.virustotal.com/gui/file/7fa78a99fefc71c507caf46ecf733d80865a5bb4b73e70e4c5de3bafd1f3ac7a) |
+| `winmm.dll` in `32-bit.zip` | `ABC06C6185E378106DB585AB6D801583AA96E8272137CABCD571685F8CF94DF0` | none | [VirusTotal](https://www.virustotal.com/gui/file/abc06c6185e378106db585ab6d801583aa96e8272137cabcd571685f8cf94df0) |
+| `winmm.dll` in `64-bit.zip` | `E504CD501AEBC3AA42E3230B39699C9F742696281B87701DA34ECB34843E7AA3` | DeepInstinct | [VirusTotal](https://www.virustotal.com/gui/file/e504cd501aebc3aa42e3230b39699c9f742696281b87701da34ecb34843e7aa3) |
 
 Compare the SHA-256 of your download with the table. If you do not trust the files, do not install them.
 
@@ -65,6 +65,7 @@ PhysX 2.x effects are NVIDIA CUDA programs, which other graphics cards cannot ex
 - Active only in the game it is installed in; writes only to that game's folder.
 - Redirects PhysX, CUDA and memory-management calls within the game process. In 32-bit games limited to 2 GB of memory, it also releases unused copies of Direct3D 9 textures.
 - Reads NVIDIA's PhysX files and registry entries without modifying them.
+- Asks Windows which graphics cards the PC contains, to detect NVIDIA cards.
 - Requires no administrator rights; installs no services, autostart entries or registry keys.
 - Uses no network connection and collects no data.
 
@@ -94,7 +95,15 @@ PhysX 2.x effects are NVIDIA CUDA programs, which other graphics cards cannot ex
 ## Requirements
 
 - Windows 11, 64-bit
-- Graphics card with a current Vulkan driver (tested on a Radeon RX 7800 XT only)
+- A supported graphics card with a current driver:
+
+| Graphics card | Support |
+|---|---|
+| AMD Radeon RX 5000 series or newer | Supported; tested on a Radeon RX 7800 XT only |
+| Intel Arc B-series, Arc 130V and 140V | Should work, not tested |
+| Older AMD Radeon (RX 500, Vega), Intel Arc A-series and Iris Xe | Not supported: they lack functions the effects need |
+| NVIDIA | Not supported, also in a PC with a second graphics card: Physics shows a message and does not start. NVIDIA's own driver provides PhysX on these cards |
+
 - Legally obtained copies of the game and NVIDIA PhysX System Software
 
 ## Known limitations

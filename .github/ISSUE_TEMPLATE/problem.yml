@@ -33,7 +33,7 @@ body:
     id: gpu
     attributes:
       label: GPU
-      description: The exact model of the graphics card
+      description: The exact model of the graphics card. NVIDIA cards are not supported.
       placeholder: AMD Radeon RX 7800 XT
     validations:
       required: true

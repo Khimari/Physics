@@ -1,7 +1,7 @@
 PHYSICS BY KHIMARI - NOTICE
 ===========================
-Unofficial, non-commercial compatibility mod: GPU effects for older games that use NVIDIA PhysX 2.x, on AMD Radeon and
-other Vulkan graphics cards. Not affiliated with, endorsed or sponsored by NVIDIA, AMD, Microsoft, the Khronos Group or any
+Unofficial, non-commercial compatibility mod: GPU effects for older games that use NVIDIA PhysX 2.x, on AMD and Intel
+graphics cards. Not affiliated with, endorsed or sponsored by NVIDIA, AMD, Microsoft, the Khronos Group or any
 game publisher. NVIDIA, PhysX and CUDA are trademarks of NVIDIA Corporation; AMD and Radeon are trademarks of Advanced Micro
 Devices, Inc.; Windows is a trademark of Microsoft Corporation; Vulkan is a registered trademark of the Khronos Group Inc.
 This mod contains no NVIDIA code or data. It needs a legally obtained copy of the game and NVIDIA's own PhysX System
