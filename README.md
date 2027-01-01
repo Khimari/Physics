@@ -107,7 +107,7 @@ PhysX 2.x effects are NVIDIA CUDA programs, which other graphics cards cannot ex
 - A [supported graphics card](#supported-graphics-cards) with a current driver
 - Legally obtained copies of the game and NVIDIA PhysX System Software
 
-Linux is not supported or tested. You are welcome to try Physics with Wine or Proton at your own risk; Wine must be told to load the supplied `winmm.dll`, for example with `WINEDLLOVERRIDES="winmm=n,b"`.
+Linux is not supported or tested. You are welcome to try Physics with Wine or Proton at your own risk; if the supplied `winmm.dll` is not loaded, set `WINEDLLOVERRIDES="winmm=n,b"`.
 
 ## Known limitations
 
