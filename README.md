@@ -29,7 +29,7 @@ Delete `winmm.dll`, `VkBridge.exe` and, if present, `crash.log` from the game fo
 
 ## Antivirus warning
 
-**Microsoft Defender may block or quarantine these files** as `Trojan:Win32/Wacatac.B!ml`, and games then run without Physics. `!ml` marks a machine-learning verdict; the author considers it a false positive.
+**Microsoft Defender may block or quarantine these files** as `Trojan:Win32/Wacatac.B!ml`, and games then run without Physics. `!ml` marks a machine-learning verdict; the author considers it a false positive. Microsoft does not flag the current files on VirusTotal, but flagged earlier ones.
 
 The probable cause is how Physics works: a file named like a Windows library takes over the game's PhysX calls and starts `VkBridge.exe`, which does the computation because many 32-bit games can use only 2 GB of memory. Raising that to 4 GB (Large Address Aware) means changing the game's `.exe`, which copy protection and DRM prevent, above all on Steam; it would work only for GOG versions. Physics therefore needs `VkBridge.exe`, and the warning cannot be fixed.
 
