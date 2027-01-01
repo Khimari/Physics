@@ -48,7 +48,7 @@ PhysX 2.x effects are NVIDIA CUDA programs, which other graphics cards cannot ex
 
 1. Games load `winmm.dll`, the Windows sound and timer library, when they start, and look for it in their own folder first. The file passes every such call on to the original in the Windows folder.
 2. When the game loads PhysX, the file answers PhysX's calls to the graphics card inside that game's memory. NVIDIA's runtime remains in control of the simulation.
-3. `VkBridge.exe`, a separate 64-bit process, translates the CUDA programs to Vulkan in memory, executes them and exits with the game. This way a 32-bit game keeps its limited memory for itself.
+3. `VkBridge.exe`, a separate 64-bit process, translates the CUDA programs to Vulkan in memory, executes them and exits with the game. This way a 32-bit game keeps its limited memory for itself. The translated programs, the effect data and the Vulkan driver's memory stay outside the game, which lowers the risk of it running out of memory and crashing, and the translation uses other processor cores while the game runs.
 
 ### Files
 
