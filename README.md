@@ -6,7 +6,7 @@ One file, identical for every game. Nothing is replaced: no game, NVIDIA or Wind
 
 ## Download
 
-Available under **Releases**, together with the SHA-256 checksums:
+Current version: **1.0.1**, available under **Releases** with its changes and SHA-256 checksums. Earlier versions remain available there.
 
 | File | For |
 |---|---|
@@ -16,7 +16,7 @@ Available under **Releases**, together with the SHA-256 checksums:
 ## Installation
 
 1. Install NVIDIA's **PhysX System Software**. Games released before 2009 may also require **PhysX System Software Legacy**. A message names any missing package.
-2. Extract `winmm.dll` from the ZIP into the folder of the game's main executable (not its launcher).
+2. Extract `winmm.dll` from the ZIP into the folder of the game's main executable (not its launcher). To update, overwrite the existing file.
 3. Enable PhysX in the game's settings.
 
 There is nothing to configure. The GPU programs are converted in memory at every launch, so on some launches the first effects may appear with a delay.
@@ -29,16 +29,16 @@ Delete `winmm.dll`, `VkBridge.exe` and, if present, `crash.log` from the game fo
 
 ## Antivirus warning
 
-**Microsoft Defender blocks or quarantines these files** as `Trojan:Win32/Wacatac.B!ml`, and games then run without Physics. `!ml` marks a machine-learning verdict; the author considers it a false positive.
+**Microsoft Defender may block or quarantine these files** as `Trojan:Win32/Wacatac.B!ml`, and games then run without Physics. `!ml` marks a machine-learning verdict; the author considers it a false positive.
 
 The probable cause is how Physics works: a file named like a Windows library takes over the game's PhysX calls and starts `VkBridge.exe`, which does the computation because many 32-bit games can use only 2 GB of memory. Raising that to 4 GB (Large Address Aware) means changing the game's `.exe`, which copy protection and DRM prevent, above all on Steam; it would work only for GOG versions. Physics therefore needs `VkBridge.exe`, and the warning cannot be fixed.
 
-VirusTotal reports of the current files (only Microsoft flagged them on 1 January 2027; results may change):
+VirusTotal reports of the current files (1 January 2027; results may change):
 
-| File | SHA-256 | Report |
-|---|---|---|
-| `winmm.dll` in `32-bit.zip` | `01FA7D132B0DBAD5502965D96382B30812D0082F88400618977257FE6B6AE3B9` | [VirusTotal](https://www.virustotal.com/gui/file/01fa7d132b0dbad5502965d96382b30812d0082f88400618977257fe6b6ae3b9) |
-| `winmm.dll` in `64-bit.zip` | `93EF4332335BADB63BE49B57AEDF6FF6018DF0BDB149345453A4032DC8E19283` | [VirusTotal](https://www.virustotal.com/gui/file/93ef4332335badb63be49b57aedf6ff6018df0bdb149345453a4032dc8e19283) |
+| File | SHA-256 | Flagged by | Report |
+|---|---|---|---|
+| `winmm.dll` in `32-bit.zip` | `6F8BBCB713D6A6D0BD413F249D56086C6EC37F54382E87AFBA4FC02A4B929D2E` | none | [VirusTotal](https://www.virustotal.com/gui/file/6f8bbcb713d6a6d0bd413f249d56086c6ec37f54382e87afba4fc02a4b929d2e) |
+| `winmm.dll` in `64-bit.zip` | `7FA78A99FEFC71C507CAF46ECF733D80865A5BB4B73E70E4C5DE3BAFD1F3AC7A` | Microsoft, DeepInstinct | [VirusTotal](https://www.virustotal.com/gui/file/7fa78a99fefc71c507caf46ecf733d80865a5bb4b73e70e4c5de3bafd1f3ac7a) |
 
 Compare the SHA-256 of your download with the table. If you do not trust the files, do not install them.
 
@@ -84,7 +84,7 @@ PhysX 2.x effects are NVIDIA CUDA programs, which other graphics cards cannot ex
 
 **Notes**
 
-- Batman: Arkham City: not optimized yet; the frame rate drops in scenes with many effects.
+- Batman: Arkham City: cannot be optimized further. In the heaviest effect scenes, such as the museum corridor, the frame rate is limited mainly by processor code of the game and NVIDIA PhysX, which Physics does not change.
 - Rise of the Triad: GPU effects must be enabled in the game's configuration files.
 - Cryostasis: GPU effects require the Shader Model 4.0 renderer.
 - Games that compute PhysX only on the processor run as before; they have no GPU effects to speed up.
@@ -101,7 +101,7 @@ PhysX 2.x effects are NVIDIA CUDA programs, which other graphics cards cannot ex
 
 - High GPU load. A game crash or graphics driver reset is possible; back up your saves.
 - Cryostasis may crash during its intro video unless it is skipped. The same occurs without Physics.
-- The files are not digitally signed, and Microsoft Defender blocks them: see [Antivirus warning](#antivirus-warning).
+- The files are not digitally signed, and Microsoft Defender may block them: see [Antivirus warning](#antivirus-warning).
 - Do not use with online games protected by anti-cheat software.
 
 ## Reporting a problem
